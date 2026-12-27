@@ -10,5 +10,12 @@ data "azapi_resource" "resource_lookup" {
   resource_id            = each.value.resource_id
   response_export_values = each.value.response_export_values
   retry                  = each.value.retry
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 

@@ -12,6 +12,8 @@ Optional:
     - resource_id
     - response_export_values
     - retry
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -29,6 +31,9 @@ EOT
       max_interval_seconds = optional(number)
       multiplier           = optional(number)
       randomization_factor = optional(number)
+    }))
+    timeouts = optional(object({
+      read = optional(string)
     }))
   }))
 }
